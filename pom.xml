@@ -38,5 +38,10 @@
     <artifactId>pereira-swing</artifactId>
     <version>1.0.0</version>
   </dependency>
+  <dependency>
+    <groupId>br.com.pereiraeng</groupId>
+    <artifactId>pereira-drawing</artifactId>
+    <version>1.0.0</version>
+  </dependency>
  </dependencies>
 </project>

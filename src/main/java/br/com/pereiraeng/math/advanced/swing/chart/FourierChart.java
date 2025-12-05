@@ -25,7 +25,6 @@ import br.com.pereiraeng.math.advanced.dsp.HarmSerieSampled;
 import br.com.pereiraeng.math.advanced.dsp.PairFourierSerie;
 import br.com.pereiraeng.math.advanced.dsp.PairFourierSerieSampled;
 import br.com.pereiraeng.math.advanced.swing.input.FilterInput;
-import br.com.pereiraeng.math.swing.chart.AdvChart;
 import br.com.pereiraeng.math.swing.chart.Curve;
 import br.com.pereiraeng.swing.input.ButtonInput;
 import br.com.pereiraeng.swing.table.Table;
