@@ -13,18 +13,18 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
+import br.com.pereiraeng.core.ColorUtils;
+import br.com.pereiraeng.drawing.GraphicsExporter;
+import br.com.pereiraeng.icons.Icons;
+import br.com.pereiraeng.icons.PereiraIcon;
 import br.com.pereiraeng.math.set.RealInterval;
-import br.com.pereiraeng.math.timeseries.DtD;
 import br.com.pereiraeng.math.swing.chart.Chart;
 import br.com.pereiraeng.math.swing.chart.Curve;
 import br.com.pereiraeng.math.swing.chart.Plotable;
 import br.com.pereiraeng.math.swing.chart.grid.NumGrid;
 import br.com.pereiraeng.math.swing.input.IntervalInput;
+import br.com.pereiraeng.math.timeseries.DtD;
 import br.com.pereiraeng.swing.Grid;
-import br.com.pereiraeng.swing.SwingUtils;
-import br.com.pereiraeng.core.ColorUtils;
-import br.com.pereiraeng.drawing.drawutils.GraphicsExporter;
-import br.com.pereiraeng.icons.Icons;
 
 /**
  * Painel sobre o qual serão desenhado um gráfico, com pontos, curvas e áreas,
@@ -71,9 +71,10 @@ public class AdvChart extends JPanel implements ActionListener {
 	 *                          quando se redesenha o gráfico
 	 * @param firstColumnHeader nome das curvas para o cabeçalho das legendas,
 	 *                          <code>null</code> para não ter legenda
-	 * @param south             <code>true</code> para os botões adicionais estarem
-	 *                          abaixo do gráfico, <code>false</code> para estarem
-	 *                          acima
+	 * @param south             <code>true</code> para os
+	 *                          {@link #getExtraButtonsPanel() botões adicionais}
+	 *                          estarem abaixo do gráfico, <code>false</code> para
+	 *                          estarem acima
 	 */
 	public AdvChart(int width, int height, boolean showZero, String firstColumnHeader, boolean south) {
 		super(new BorderLayout());
@@ -84,35 +85,35 @@ public class AdvChart extends JPanel implements ActionListener {
 		add(chart, BorderLayout.CENTER);
 
 		if (firstColumnHeader != null) {
-			JPanel p = new JPanel();
-			p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
+			JPanel panel = new JPanel();
+			panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
 			JScrollPane sp = new JScrollPane(chart.getLegend(firstColumnHeader, true));
 			sp.setPreferredSize(new Dimension(200, 183));
-			p.add(sp);
+			panel.add(sp);
 
-			add(p, BorderLayout.EAST);
+			add(panel, BorderLayout.EAST);
 		}
 
-		JPanel p = new JPanel();
+		JPanel panel = new JPanel();
 
 		// enquadrar
-		JButton b = new JButton(Icons.loadUtilsIcon("Zoom24.gif"));
-		b.setPreferredSize(SwingUtils.DIM_BUTTON_ICON);
+		JButton b = new JButton(PereiraIcon.ZOOM.create());
+		b.setPreferredSize(Icons.DIM_BUTTON_ICON);
 		b.setToolTipText("Alterar a janela de zoom do gráfico");
 		b.setActionCommand("ZOOM");
 		b.addActionListener(this);
-		p.add(b);
+		panel.add(b);
 
 		// exportar
-		b = new JButton(Icons.loadUtilsIcon("Export24.gif"));
-		b.setPreferredSize(SwingUtils.DIM_BUTTON_ICON);
+		b = new JButton(PereiraIcon.EXPORT.create());
+		b.setPreferredSize(Icons.DIM_BUTTON_ICON);
 		b.setToolTipText("Exportar gráfico");
 		b.setActionCommand("EXPORT");
 		b.addActionListener(this);
-		p.add(b);
+		panel.add(b);
 
-		add(p, south ? BorderLayout.SOUTH : BorderLayout.NORTH);
+		add(panel, south ? BorderLayout.SOUTH : BorderLayout.NORTH);
 	}
 
 	public Chart<String> getChart() {
@@ -123,7 +124,7 @@ public class AdvChart extends JPanel implements ActionListener {
 		return (JPanel) getComponent(1);
 	}
 
-	public JPanel getSouthPanel() {
+	public JPanel getExtraButtonsPanel() {
 		return (JPanel) getComponent(2);
 	}
 

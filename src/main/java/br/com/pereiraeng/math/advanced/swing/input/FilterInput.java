@@ -13,12 +13,12 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import br.com.pereiraeng.swing.Grade;
-import br.com.pereiraeng.swing.input.DoubleInput;
-import br.com.pereiraeng.swing.input.Input;
 import br.com.pereiraeng.core.ExtendedMath;
 import br.com.pereiraeng.math.advanced.dsp.Filter;
 import br.com.pereiraeng.math.advanced.dsp.Filter.FilterType;
+import br.com.pereiraeng.swing.Grade;
+import br.com.pereiraeng.swing.input.DoubleInput;
+import br.com.pereiraeng.swing.input.Input;
 
 public class FilterInput extends Grade implements Input<Filter>, ActionListener, ChangeListener {
 	private static final long serialVersionUID = 1L;

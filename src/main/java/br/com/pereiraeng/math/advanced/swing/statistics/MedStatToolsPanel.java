@@ -13,13 +13,13 @@ import javax.swing.JSpinner;
 import javax.swing.JTabbedPane;
 import javax.swing.SpinnerNumberModel;
 
-import br.com.pereiraeng.swing.Grade;
-import br.com.pereiraeng.swing.input.ButtonInput;
-import br.com.pereiraeng.swing.input.time.PeriodInput;
 import br.com.pereiraeng.core.ExtendedMath;
 import br.com.pereiraeng.math.advanced.dsp.Filter;
 import br.com.pereiraeng.math.advanced.dsp.Filter.FilterType;
 import br.com.pereiraeng.math.advanced.swing.input.FilterInput;
+import br.com.pereiraeng.swing.Grade;
+import br.com.pereiraeng.swing.input.ButtonInput;
+import br.com.pereiraeng.swing.input.time.PeriodInput;
 
 public class MedStatToolsPanel extends JTabbedPane implements ActionListener {
 	private static final long serialVersionUID = 6818587451717708331L;
